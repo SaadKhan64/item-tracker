@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Tracker - Track, Share & Organize</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">📦</span>
+                <h1>Item Tracker</h1>
+            </div>
+            <p class="tagline">Track items to sell, buy, or give away</p>
+        </header>
+
+        <!-- Shared List Banner (shown when viewing shared list) -->
+        <div id="shared-banner" class="shared-banner hidden">
+            <div class="shared-banner-content">
+                <span class="shared-icon">🔗</span>
+                <span class="shared-text">You're viewing a shared list</span>
+                <button id="save-shared-btn" class="btn btn-small btn-primary">Save to My Lists</button>
+                <button id="exit-shared-btn" class="btn btn-small btn-secondary">Exit</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar: List Management -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>My Lists</h2>
+                    <button id="new-list-btn" class="btn btn-icon" title="Create New List">+</button>
+                </div>
+                <ul id="lists-container" class="lists-container">
+                    <!-- Lists will be dynamically added here -->
+                </ul>
+            </aside>
+
+            <!-- Main Panel: Current List -->
+            <section class="list-panel">
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <h3>No List Selected</h3>
+                    <p>Create a new list or select an existing one to get started</p>
+                    <button id="create-first-list-btn" class="btn btn-primary">Create Your First List</button>
+                </div>
+
+                <!-- List View -->
+                <div id="list-view" class="list-view hidden">
+                    <!-- List Header -->
+                    <div class="list-header">
+                        <div class="list-title-section">
+                            <input type="text" id="list-title" class="list-title-input" placeholder="List Name">
+                            <span class="item-count" id="item-count">0 items</span>
+                        </div>
+                        <div class="list-actions">
+                            <button id="share-btn" class="btn btn-secondary" title="Share List">
+                                <span class="btn-icon">🔗</span> Share
+                            </button>
+                            <button id="delete-list-btn" class="btn btn-danger" title="Delete List">
+                                <span class="btn-icon">🗑️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Add Item Form -->
+                    <div class="add-item-form">
+                        <div class="form-row">
+                            <input type="text" id="item-name" class="input-field" placeholder="Item name (e.g., Old Laptop)">
+                            <input type="number" id="item-price" class="input-field input-price" placeholder="Price" step="0.01" min="0">
+                            <select id="item-tag" class="input-field input-tag">
+                                <option value="sell">🏷️ Sell</option>
+                                <option value="giveaway">🎁 Give Away</option>
+                                <option value="buy">🛒 To Buy</option>
+                                <option value="keep">📦 Keep</option>
+                                <option value="custom">✏️ Custom...</option>
+                            </select>
+                            <input type="text" id="custom-tag" class="input-field input-custom-tag hidden" placeholder="Custom tag">
+                            <button id="add-item-btn" class="btn btn-primary">Add</button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All</button>
+                        <button class="filter-tab" data-filter="sell">🏷️ Sell</button>
+                        <button class="filter-tab" data-filter="giveaway">🎁 Give Away</button>
+                        <button class="filter-tab" data-filter="buy">🛒 To Buy</button>
+                        <button class="filter-tab" data-filter="keep">📦 Keep</button>
+                    </div>
+
+                    <!-- Items List -->
+                    <div id="items-container" class="items-container">
+                        <!-- Items will be dynamically added here -->
+                    </div>
+
+                    <!-- List Summary -->
+                    <div class="list-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">Total Items:</span>
+                            <span class="summary-value" id="total-items">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Total Value:</span>
+                            <span class="summary-value" id="total-value">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Share Modal -->
+        <div id="share-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Share This List</h3>
+                    <button class="modal-close" id="close-share-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Copy this link to share your list with friends:</p>
+                    <div class="share-link-container">
+                        <input type="text" id="share-link" class="share-link-input" readonly>
+                        <button id="copy-link-btn" class="btn btn-primary">Copy</button>
+                    </div>
+                    <div class="share-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="allow-edit" checked>
+                            <span>Allow editing and notes</span>
+                        </label>
+                    </div>
+                    <p class="share-note">📝 When editing is enabled, viewers can add notes and mark items as done. Changes will be reflected in the shared link.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- New List Modal -->
+        <div id="new-list-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Create New List</h3>
+                    <button class="modal-close" id="close-new-list-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="new-list-name" class="input-field" placeholder="Enter list name..." autofocus>
+                    <div class="modal-actions">
+                        <button id="cancel-new-list" class="btn btn-secondary">Cancel</button>
+                        <button id="confirm-new-list" class="btn btn-primary">Create List</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
